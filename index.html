@@ -38,6 +38,14 @@
      "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A graphics card running near full load while the processor has headroom is the normal state of a gaming PC, and it means settings and resolution are yours to trade."}},
     {"@type": "Question", "name": "How accurate is the power-supply estimate?",
      "acceptedAnswer": {"@type": "Answer", "text": "It is a rough sizing aid built from CPU and GPU TDP plus an allowance for the rest of the system. Real draw depends on the exact board, power limits, transients and workload. Treat it as a starting point, not a safety verdict."}},
+    {"@type": "Question", "name": "Are bottleneck calculators accurate?",
+     "acceptedAnswer": {"@type": "Answer", "text": "As a guide to balance, reasonably. As a prediction of frame rate in a specific game, not very. The only published test we know of, run by one calculator publisher on its own FPS estimates, found a median error of 24% on exact FPS across 270 results. It did not test bottleneck percentages or other tools."}},
+    {"@type": "Question", "name": "Is a 10% bottleneck bad?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Anything under 10% is well matched, and most people cannot tell the difference between 10% and zero in normal play. Check your frame rate against your target before changing anything."}},
+    {"@type": "Question", "name": "Does DLSS or FSR fix a CPU bottleneck?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No, it usually makes it more visible. Upscaling reduces the graphics card's workload, so the processor has to supply frames faster. Frame generation raises the displayed frame rate without easing the processor's real work."}},
+    {"@type": "Question", "name": "Will a bottleneck damage my hardware?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. A waiting component runs cooler and draws less power. The cost is unused performance, not wear."}},
     {"@type": "Question", "name": "Can I share a pairing?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your selections are written into the page address, so copying the link shares the exact CPU, GPU, resolution, memory, power supply and refresh rate."}}
   ]
@@ -55,6 +63,8 @@
     <a href="#calculator">Calculator</a>
     <a href="#how">How it will work</a>
     <a href="#data">Data sources</a>
+    <a href="how-to-check-for-a-bottleneck/">How to check</a>
+    <a href="are-bottleneck-calculators-accurate/">Accuracy</a>
     <a href="#faq">FAQ</a>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark</button>
   </nav>
@@ -322,6 +332,56 @@
     </ul>
   </section>
 
+
+  <section class="section" id="result-meaning" aria-labelledby="result-meaning-title">
+    <h2 id="result-meaning-title">What your result means</h2>
+    <p>A bottleneck is not a part. It is a situation, and it changes with the game you are playing, the resolution you play at and the settings you use. Every PC has one component that finishes its work last on each frame, so it sets the frame rate while the other waits. That is normal, not a fault, and it causes no damage: a waiting part runs cooler and draws less power.</p>
+    <p>Today this calculator shows verified specifications, segment labels and rough power headroom for 3,120 parts, and says plainly that no bottleneck percentage is published yet. When licensed or measured performance data lands, the result will show the limiting component, an FPS range rather than a single invented number, an evidence label (measured, interpolated or modelled) and a plain verdict. Until then, the honest result is the specification comparison above plus the <a href="how-to-check-for-a-bottleneck/">sixty second test</a> on your own PC.</p>
+  </section>
+
+  <section class="section" id="good-percentage" aria-labelledby="good-percentage-title">
+    <h2 id="good-percentage-title">What is a good bottleneck percentage?</h2>
+    <p>Under 10% is balanced, and there is nothing to do. Between 10 and 20% is normal and rarely noticeable in the games most people play. Above 30% is worth acting on, and above 50% usually means one part is badly mismatched to the other.</p>
+    <p>Those bands are a convention, not a law of physics, and they only mean something alongside the frame rate. A pairing that still delivers frames above your monitor's refresh rate costs you nothing you can see, whatever the percentage says. A small percentage that leaves you below your target matters a great deal.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Result</th><th>What it means</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>0 to 10%</td><td>Well matched</td><td>Nothing. Turn settings up</td></tr>
+        <tr><td>11 to 20%</td><td>Mild, normal</td><td>Check your frame rate against your target first</td></tr>
+        <tr><td>21 to 30%</td><td>Noticeable in CPU-heavy games</td><td>Try the free fixes below</td></tr>
+        <tr><td>31 to 50%</td><td>Significant</td><td>Plan an upgrade to the limiting part</td></tr>
+        <tr><td>Over 50%</td><td>Badly mismatched</td><td>Upgrade, or play at a higher resolution</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Does the bottleneck percentage mean lost FPS?</h3>
+    <p>No, and this is the most common misreading of any bottleneck checker. The percentage describes the gap between what your processor could feed and what your graphics card could draw. It is not the share of frames you are losing, and it does not convert directly into a frame rate. Treat it as a measure of balance, and judge by the frame rate you actually get. Why tools disagree so widely is covered in <a href="are-bottleneck-calculators-accurate/">are bottleneck calculators accurate</a>.</p>
+  </section>
+
+  <section class="section" id="fix" aria-labelledby="fix-title">
+    <h2 id="fix-title">What to do about it</h2>
+    <p>Try the free fixes before you spend anything. Most of what people buy a new processor for can be solved in Windows and in the game's settings.</p>
+    <div class="cards">
+      <article>
+        <h3>If you are CPU limited</h3>
+        <p>Turn off frame caps and V-Sync while you test. Enable XMP or EXPO so memory runs at its rated speed, and check you run two sticks rather than one. Raise resolution or graphics settings, since the card has headroom. Turn down crowd density, view distance and physics detail. Close background apps and overlays.</p>
+      </article>
+      <article>
+        <h3>If you are GPU limited</h3>
+        <p>This is usually the healthy state. Lower ray tracing, shadow quality and volumetric effects first, enable upscaling at the quality preset, and drop texture quality one step if VRAM is pinned near its limit. Confirm the card is not thermally throttling over a long session.</p>
+      </article>
+      <article>
+        <h3>Before any upgrade</h3>
+        <p>Decide whether you need the frames at all. If you are already above your monitor's refresh rate, more frames buy you nothing. Measure first with the <a href="how-to-check-for-a-bottleneck/">sixty second test</a>, then upgrade whichever part your own readings show as the limit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="laptops" aria-labelledby="laptops-title">
+    <h2 id="laptops-title">Laptops, prebuilts and consoles</h2>
+    <p>Laptops are harder to judge, and the catalogue labels them for that reason. The same processor and graphics chip can perform very differently between models because of the power limit the manufacturer set, and thermal throttling is common under sustained load. Check first that the game is actually running on the dedicated GPU rather than the integrated one, through Windows graphics settings.</p>
+    <p>Prebuilt systems often ship with a single memory stick, which costs real performance, and with slower storage than the specification suggests. Both are cheap to fix. Consoles are fixed hardware with a fixed configuration, so a bottleneck calculator does not apply to them.</p>
+  </section>
+
   <section class="section" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Frequently asked questions</h2>
     <details>
@@ -344,10 +404,35 @@
       <summary>Can I share a pairing?</summary>
       <p>Yes. Your selections are written into the page address, so copying the link shares the exact CPU, GPU, resolution, memory, power supply and refresh rate.</p>
     </details>
+    <details>
+      <summary>Are bottleneck calculators accurate?</summary>
+      <p>As a guide to balance, reasonably. As a prediction of frame rate in a specific game, not very. The only published test we know of, run by one calculator publisher on its own FPS estimates, found a median error of 24% on exact FPS across 270 results. It did not test bottleneck percentages or other tools. Full evidence on the <a href="are-bottleneck-calculators-accurate/">accuracy page</a>.</p>
+    </details>
+    <details>
+      <summary>Is a 10% bottleneck bad?</summary>
+      <p>No. Anything under 10% is well matched, and most people cannot tell the difference between 10% and zero in normal play. Check your frame rate against your target before changing anything.</p>
+    </details>
+    <details>
+      <summary>Does DLSS or FSR fix a CPU bottleneck?</summary>
+      <p>No, it usually makes it more visible. Upscaling reduces the graphics card's workload, so the processor has to supply frames faster. Frame generation raises the displayed frame rate without easing the processor's real work.</p>
+    </details>
+    <details>
+      <summary>Will a bottleneck damage my hardware?</summary>
+      <p>No. A waiting component runs cooler and draws less power. The cost is unused performance, not wear.</p>
+    </details>
   </section>
 </main>
 
 <footer>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="./">Calculator</a>
+    <a href="how-to-check-for-a-bottleneck/">How to check</a>
+    <a href="are-bottleneck-calculators-accurate/">Accuracy</a>
+    <a href="about/">About</a>
+    <a href="editorial-policy/">Editorial policy</a>
+    <a href="contact/">Contact</a>
+    <a href="privacy/">Privacy</a>
+  </nav>
   <p>Parts specification data derived from <a href="https://github.com/GetTechAPI/TechAPI">TechAPI</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Filtered, classified and stripped of benchmark score fields. Bandwidth fills and two FP32 corrections from <a href="https://gpuark.com/">GPU Ark</a> with attribution. Derived data shared under CC BY-SA 4.0.</p>
   <p>Prototype build. No performance verdict is published until licensed or measured data is in place.</p>
 </footer>

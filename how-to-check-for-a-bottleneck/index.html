@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Check for a Bottleneck in Your PC (60-Second Test)</title>
+<meta name="description" content="Find out whether your CPU or GPU is the bottleneck with a 60 second test, free overlays and one frame time metric. No calculator needed.">
+<meta name="theme-color" content="#0b6e4f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Check for a Bottleneck in Your PC (60-Second Test)">
+<meta property="og:description" content="Find out whether your CPU or GPU is the bottleneck with a 60 second test, free overlays and one frame time metric. No calculator needed.">
+<link rel="icon" href="../favicon.svg">
+<script>(function(){try{var s=window.localStorage.getItem("bc-theme");var t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I know if my CPU is bottlenecking my GPU?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With caps off, watch GPU usage in a demanding scene. If it sits well below 90% while one or two CPU threads are near 100%, and lowering the resolution barely changes your frame rate, your processor is the limit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is 100% GPU usage bad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A graphics card at 95 to 100% usage is the healthy state, because it means your most expensive component is fully used. The problem case is the opposite: a card at 50 or 60% while your frame rate disappoints."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I check for a bottleneck without installing software?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Task Manager shows GPU usage and a per-logical-processor CPU graph, and the Xbox Game Bar performance widget shows FPS, CPU and GPU in an overlay. For per-thread detail while gaming, MSI Afterburner is the usual choice."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is GPU Busy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a PresentMon metric for the time the graphics card spent rendering each frame. Compare it with your total frame time. A large gap means the card waited on the CPU or the rest of the system."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can RAM cause a bottleneck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Capacity below 16 GB, a single stick instead of a matched pair, and memory running below its rated speed all cost performance, especially in 1% lows."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a bottleneck calculator enough?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a good starting point and a poor final answer. A calculator estimates from your parts. This test measures your actual PC, which is why we send everyone here to confirm."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="Bottleneck Calculator home"><span class="brand-mark" aria-hidden="true">BC</span><span>Bottleneck Calculator</span></a>
+  <nav aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../how-to-check-for-a-bottleneck/">How to check</a>
+    <a href="../are-bottleneck-calculators-accurate/">Accuracy</a>
+    <a href="../about/">About</a>
+    <a href="../editorial-policy/">Editorial policy</a>
+    <a href="../contact/">Contact</a>
+    <a href="../privacy/">Privacy</a>
+  </nav>
+</header>
+<main><article class="article">
+
+<h1>How to Check for a Bottleneck on Your PC</h1>
+<p class="updated">Last updated 18 December 2026. Author details are being finalised before the public launch; no author claim is made yet.</p>
+<p class="lede">To check for a bottleneck, play a demanding scene with V-Sync and frame caps off and watch your GPU usage, then drop the resolution one step. GPU usage at 95 to 100% means the graphics card is the limit. GPU usage well below that, with a frame rate that barely moves at the lower resolution, means your processor or platform is.</p>
+<p>The whole check takes about a minute of reading numbers and five minutes of playing. It beats any calculator, including <a href="../">ours</a>, because it measures your PC in your game instead of estimating it.</p>
+<h2>How do I check for a bottleneck in 60 seconds?</h2>
+<ol>
+<li><strong>Rule out the caps first.</strong> Turn off V-Sync and any in-game or driver frame rate limit. A capped game holds your GPU below its limit on purpose, and every reading after that is a reading of the cap.</li>
+<li><strong>Open an overlay.</strong> The Xbox Game Bar performance widget (Windows key plus G) needs no install. MSI Afterburner with RivaTuner Statistics Server adds per-thread CPU usage, GPU power draw and frame time.</li>
+<li><strong>Play a demanding scene for five minutes.</strong> A crowded hub, a busy firefight, a dense city. Menus and empty corridors tell you nothing. Keep every setting the same.</li>
+<li><strong>Read GPU usage.</strong> Sitting at 95 to 100% means you are GPU limited, which is normal and fine. Sitting well below that with no cap in place means something else is holding the card back.</li>
+<li><strong>Run the resolution test.</strong> Drop the resolution or render scale by one step and play the same scene. If your frame rate jumps, you were GPU limited. If it barely moves, your processor or platform is the wall.</li>
+</ol>
+<p>Frame rate is noisy, so judge the change across at least a minute of the same route, not from a single glance at the counter.</p>
+<h2>What do the results mean?</h2>
+<div class="table-scroll"><table><thead><tr><th>What you saw</th><th>What it means</th><th>What to do next</th></tr></thead><tbody>
+<tr><td>GPU at 95 to 100%, steady frame rate</td><td>GPU limited. The healthy state</td><td>Change nothing if you hit your target. Otherwise lower settings or upscale</td></tr>
+<tr><td>GPU well below 90%, one or two CPU threads near 100%</td><td>CPU limited</td><td>Raise resolution and settings for free visuals, then try the free fixes on the <a href="../#fix">homepage</a></td></tr>
+<tr><td>GPU low, no CPU thread high, frame rate stuck at a round number</td><td>A cap or V-Sync</td><td>Turn it off and test again</td></tr>
+<tr><td>GPU high but heavy stutter and hitching</td><td>Often VRAM, not the CPU</td><td>Drop texture quality one step and watch VRAM use</td></tr>
+<tr><td>GPU low on a laptop, and the game feels slow</td><td>Possibly running on the integrated GPU</td><td>Set the game to the dedicated GPU in Windows graphics settings</td></tr>
+<tr><td>GPU usage rises and falls in waves</td><td>Loading, streaming or a thread stalling</td><td>Test in a different scene before drawing any conclusion</td></tr>
+</tbody></table></div>
+<h2>Which tool should I use?</h2>
+<div class="table-scroll"><table><thead><tr><th>Tool</th><th>Shows</th><th>Best for</th></tr></thead><tbody>
+<tr><td>Task Manager</td><td>GPU usage, CPU usage, per-logical-processor graph</td><td>A first look with nothing to install</td></tr>
+<tr><td>Xbox Game Bar</td><td>FPS, CPU, GPU and RAM in an overlay</td><td>A quick in-game reading</td></tr>
+<tr><td>MSI Afterburner with RTSS</td><td>Per-thread CPU load, GPU power, frame time</td><td>Spotting a single saturated thread</td></tr>
+<tr><td>CapFrameX</td><td>Frame rate, frame times and percentile lows, built on PresentMon</td><td>Repeatable runs you can compare</td></tr>
+<tr><td>Intel PresentMon</td><td>Frame time and GPU Busy</td><td>Measuring who is waiting on whom</td></tr>
+</tbody></table></div>
+<h2>Why does total CPU usage mislead you?</h2>
+<p>Total CPU usage is an average across every thread, so a game that leans on one or two threads can leave the headline number low while a single thread is flat out. On a 16-thread processor, one saturated thread is about 6% of the total. On a 20-thread processor it is 5%.</p>
+<p>To see it in Task Manager, open the Performance tab, click CPU, right-click the graph and choose Change graph to, then Logical processors. In MSI Afterburner, enable the individual CPU thread graphs. One or two threads near 100% while your graphics card sits at 60% is a CPU limit, whatever the headline number says.</p>
+<h2>How do I read GPU Busy against frame time?</h2>
+<p>GPU Busy is the time the graphics card spent actually rendering each frame, and you compare it with your total frame time. If the two are close, the GPU is the limit. If frame time is much longer than GPU Busy, the card spent the difference waiting on the rest of the system. <a href="https://github.com/GameTechDev/PresentMon">Intel PresentMon</a> reports it, and <a href="https://www.capframex.com/">CapFrameX</a> is built on PresentMon. Support can vary by version and graphics card, so check that your build reports it for yours.</p>
+<p>Illustrative arithmetic, not a measurement: a frame time of 8.3 ms is 120 FPS. If GPU Busy reads 5 ms, the card was working for 5 of those 8.3 ms and waiting for about 3.3. Because CPU and GPU work overlaps, treat the gap as evidence of who is waiting, not as an exact percentage.</p>
+<h2>Why do 1% lows matter more than the average?</h2>
+<p>A CPU limit usually shows up as stutter before it shows up as a low average. Smoothness is decided by frame consistency, and the 1% low captures the slow tail of frames you actually feel. For reference, 60 FPS is 16.7 ms per frame, 120 FPS is 8.3 ms and 144 FPS is 6.9 ms. Different tools calculate 1% lows slightly differently, so compare lows only inside one tool.</p>
+<h2>What can fool a bottleneck check?</h2>
+<ul>
+<li><strong>A frame cap or V-Sync.</strong> The most common cause of low GPU usage by far.</li>
+<li><strong>The integrated GPU.</strong> The game may be running on the wrong graphics chip.</li>
+<li><strong>Thermal or power throttling.</strong> Watch clocks over a long session, not for ten seconds.</li>
+<li><strong>VRAM limits.</strong> Running out of video memory causes heavy stutter and is often misdiagnosed as a CPU problem.</li>
+<li><strong>A single memory stick.</strong> One stick gives roughly half the memory bandwidth of a matched pair.</li>
+<li><strong>The Windows power plan.</strong> A conservative plan can hold CPU clocks down.</li>
+<li><strong>The scene you chose.</strong> Menus and loading screens read low GPU usage for reasons unrelated to your hardware.</li>
+</ul>
+<h2>Can a bottleneck calculator replace this test?</h2>
+<p>No. A calculator estimates from the parts you pick; this test measures your PC. Use the <a href="../">bottleneck calculator</a> for specifications and direction, then confirm here. How far to trust any calculator is covered in <a href="../are-bottleneck-calculators-accurate/">are bottleneck calculators accurate</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How do I know if my CPU is bottlenecking my GPU?</summary><p>With caps off, watch GPU usage in a demanding scene. If it sits well below 90% while one or two CPU threads are near 100%, and lowering the resolution barely changes your frame rate, your processor is the limit.</p></details>
+<details><summary>Is 100% GPU usage bad?</summary><p>No. A graphics card at 95 to 100% usage is the healthy state, because it means your most expensive component is fully used. The problem case is the opposite: a card at 50 or 60% while your frame rate disappoints.</p></details>
+<details><summary>Can I check for a bottleneck without installing software?</summary><p>Yes. Task Manager shows GPU usage and a per-logical-processor CPU graph, and the Xbox Game Bar performance widget shows FPS, CPU and GPU in an overlay. For per-thread detail while gaming, MSI Afterburner is the usual choice.</p></details>
+<details><summary>What is GPU Busy?</summary><p>It is a PresentMon metric for the time the graphics card spent rendering each frame. Compare it with your total frame time. A large gap means the card waited on the CPU or the rest of the system.</p></details>
+<details><summary>Can RAM cause a bottleneck?</summary><p>Yes. Capacity below 16 GB, a single stick instead of a matched pair, and memory running below its rated speed all cost performance, especially in 1% lows.</p></details>
+<details><summary>Is a bottleneck calculator enough?</summary><p>It is a good starting point and a poor final answer. A calculator estimates from your parts. This test measures your actual PC, which is why we send everyone here to confirm.</p></details>
+
+</article></main>
+<footer>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../">Calculator</a>
+    <a href="../how-to-check-for-a-bottleneck/">How to check</a>
+    <a href="../are-bottleneck-calculators-accurate/">Accuracy</a>
+    <a href="../about/">About</a>
+    <a href="../editorial-policy/">Editorial policy</a>
+    <a href="../contact/">Contact</a>
+    <a href="../privacy/">Privacy</a>
+  </nav>
+  <p>Parts specification data derived from <a href="https://github.com/GetTechAPI/TechAPI">TechAPI</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with GPU Ark cross-checks attributed on the <a href="../#data">data sources</a> section. No performance verdict is published until licensed or measured data is in place.</p>
+</footer>
+</body>
+</html>

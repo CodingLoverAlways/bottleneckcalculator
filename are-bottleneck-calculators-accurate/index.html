@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are Bottleneck Calculators Accurate? What the Evidence Shows</title>
+<meta name="description" content="Bottleneck calculators are decent at balance and weak at predicting FPS. What the one published test found, why results differ and how to judge any tool.">
+<meta name="theme-color" content="#0b6e4f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Are Bottleneck Calculators Accurate? What the Evidence Shows">
+<meta property="og:description" content="Bottleneck calculators are decent at balance and weak at predicting FPS. What the one published test found, why results differ and how to judge any tool.">
+<link rel="icon" href="../favicon.svg">
+<script>(function(){try{var s=window.localStorage.getItem("bc-theme");var t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are bottleneck calculators accurate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "As a guide to balance, reasonably. As a prediction of frame rate in a specific game, not very. The one published test we found, by a calculator publisher on its own tool, reported a median error of 24% on exact FPS across 270 results."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which bottleneck calculator is the most accurate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We cannot name one, and we would distrust any site that does. Almost none publish an error figure, and the one we found tested only itself. Judge a tool by what it asks, whether it gives a range and whether it publishes its misses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a 0% bottleneck possible?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. One part is always slightly slower than the other, and that is normal. Any tool reporting exactly zero is rounding."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a calculator predict my FPS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can give a range. The published test found a median error of 24% on exact FPS for that publisher's own estimates, so treat one number as a rough guide. A range with a confidence level is more honest than a single figure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check if a calculator is right for my PC?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Run the sixty second test: turn off caps, watch GPU usage in a demanding scene, then drop the resolution. It measures your PC, and it agrees or disagrees with the calculator within minutes."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="Bottleneck Calculator home"><span class="brand-mark" aria-hidden="true">BC</span><span>Bottleneck Calculator</span></a>
+  <nav aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../how-to-check-for-a-bottleneck/">How to check</a>
+    <a href="../are-bottleneck-calculators-accurate/">Accuracy</a>
+    <a href="../about/">About</a>
+    <a href="../editorial-policy/">Editorial policy</a>
+    <a href="../contact/">Contact</a>
+    <a href="../privacy/">Privacy</a>
+  </nav>
+</header>
+<main><article class="article">
+
+<h1>Are Bottleneck Calculators Accurate? What the Evidence Shows</h1>
+<p class="updated">Last updated 18 December 2026. Author details are being finalised before the public launch; no author claim is made yet.</p>
+<p class="lede">Bottleneck calculators are reasonably good as a guide to balance and not very good as a prediction of frame rate in a specific game. The only published test we could find ran one calculator's own FPS estimates against measured results and found a median error of 24%. A single bottleneck percentage cannot be accurate in the way most tools present it, because the bottleneck changes with the game, the resolution and the settings.</p>
+<h2>What does accurate mean for a bottleneck calculator?</h2>
+<div class="table-scroll"><table><thead><tr><th>What is being judged</th><th>What it asks</th><th>How it can be tested</th></tr></thead><tbody>
+<tr><td>The percentage</td><td>Is a stated bottleneck percentage a real, checkable quantity?</td><td>It cannot be measured directly. No instrument reads it</td></tr>
+<tr><td>Which part limits</td><td>Does it name the right limiting component in your game?</td><td>Against GPU usage and per-thread CPU load on a real PC</td></tr>
+<tr><td>The FPS estimate</td><td>Is the frame rate within a useful distance of the real one?</td><td>Against published review data on the same settings</td></tr>
+</tbody></table></div>
+<h2>What does the evidence say?</h2>
+<p>The published evidence is thin, and the one clear study measures FPS, not the percentage. One calculator publisher compared its own FPS estimates with measured results: 270 results across 9 games, 15 graphics cards and two resolutions, 1080p and 1440p, against a single TechPowerUp review run on a Ryzen 7 9800X3D with 32 GB of RAM at the Ultra preset, no upscaling, ray tracing or frame generation. The publisher's accuracy page was last updated on 16 December 2026.</p>
+<div class="table-scroll"><table><thead><tr><th>Result, that publisher's own tool</th><th>Figure</th></tr></thead><tbody>
+<tr><td>Median error on exact FPS</td><td>24% (average 27%)</td></tr>
+<tr><td>Estimates within 20% of measured</td><td>41%</td></tr>
+<tr><td>Estimates within 10% of measured</td><td>19%</td></tr>
+<tr><td>Direction of the error</td><td>14% lower than measured on average</td></tr>
+<tr><td>Median error when ranking cards against each other</td><td>9% (average 10%)</td></tr>
+</tbody></table></div>
+<p>Source: the publisher's own accuracy page at <a href="https://botleneckcalculator.com/calculator-accuracy/">botleneckcalculator.com/calculator-accuracy</a>. Three limits matter. It tested only its own tool, not the field. It tested the FPS model, not the bottleneck percentage. And it used one measured data source on one test system. The useful pattern is that ranking is easier than prediction.</p>
+<p>Our own live check on 18 December 2026 also showed the same Ryzen 5 5600 and RTX 4070 pairing at 1080p scoring from 8.4% to 32% across six calculator sites, with no uncertainty range on any of them. That spread is what a single percentage hides.</p>
+<h2>Why do two bottleneck calculators give different answers?</h2>
+<p>Most of them compare two benchmark scores and divide them, so the answer depends on which scores they use. No game, no settings, no refresh rate, no RAM. A real bottleneck depends on all of those, so different hidden assumptions mean different answers for the same hardware.</p>
+<h2>What are the most common ways a calculator goes wrong?</h2>
+<ul>
+<li><strong>No game.</strong> A bottleneck in an esports shooter is not a bottleneck in a graphics-heavy single-player game.</li>
+<li><strong>No resolution.</strong> At 1080p the processor limits more often; at 4K the card's workload grows enormously while the processor's job barely changes.</li>
+<li><strong>Ignored settings.</strong> If you change RAM or upscaling and the answer does not move, the field is decoration.</li>
+<li><strong>False precision.</strong> A result to one decimal place implies an instrument that does not exist. A range is honest; a decimal is not.</li>
+</ul>
+<h2>How can I judge any bottleneck calculator in two minutes?</h2>
+<div class="table-scroll"><table><thead><tr><th>Question</th><th>A good sign</th><th>A bad sign</th></tr></thead><tbody>
+<tr><td>Does it ask which game?</td><td>Game or game type is an input</td><td>One answer for every game</td></tr>
+<tr><td>Does it ask the resolution?</td><td>Result changes with it</td><td>Resolution only changes a label</td></tr>
+<tr><td>Do other settings move the result?</td><td>Change RAM or upscaling and the answer moves</td><td>Nothing changes</td></tr>
+<tr><td>Does it give a range?</td><td>An FPS range or a confidence level</td><td>A single exact number</td></tr>
+<tr><td>Does it explain the method?</td><td>A published method and its limits</td><td>Proprietary algorithm</td></tr>
+<tr><td>Does it publish its error?</td><td>Misses are shown with the hits</td><td>No accuracy figures anywhere</td></tr>
+</tbody></table></div>
+<h2>How accurate is our calculator?</h2>
+<p>We do not claim a number we have not measured. Today the <a href="../">calculator</a> publishes specifications and rough power headroom only, with no bottleneck percentage or FPS estimate, because the performance dataset behind a verdict is not licensed or measured yet. When verdicts launch, this section will carry our own measured error, the sample size, the games and the reference source, including the misses, and the model will not be changed after seeing the results without a dated note.</p>
+<h2>What can no calculator tell you?</h2>
+<p>No calculator has run your PC. It cannot see your cooling, driver version, the scene you are standing in, the patch your game is on, background software or your Windows power plan. Use a calculator for direction, then confirm with the <a href="../how-to-check-for-a-bottleneck/">sixty second test</a>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Are bottleneck calculators accurate?</summary><p>As a guide to balance, reasonably. As a prediction of frame rate in a specific game, not very. The one published test we found, by a calculator publisher on its own tool, reported a median error of 24% on exact FPS across 270 results.</p></details>
+<details><summary>Which bottleneck calculator is the most accurate?</summary><p>We cannot name one, and we would distrust any site that does. Almost none publish an error figure, and the one we found tested only itself. Judge a tool by what it asks, whether it gives a range and whether it publishes its misses.</p></details>
+<details><summary>Is a 0% bottleneck possible?</summary><p>No. One part is always slightly slower than the other, and that is normal. Any tool reporting exactly zero is rounding.</p></details>
+<details><summary>Can a calculator predict my FPS?</summary><p>It can give a range. The published test found a median error of 24% on exact FPS for that publisher's own estimates, so treat one number as a rough guide. A range with a confidence level is more honest than a single figure.</p></details>
+<details><summary>How do I check if a calculator is right for my PC?</summary><p>Run the sixty second test: turn off caps, watch GPU usage in a demanding scene, then drop the resolution. It measures your PC, and it agrees or disagrees with the calculator within minutes.</p></details>
+
+</article></main>
+<footer>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="../">Calculator</a>
+    <a href="../how-to-check-for-a-bottleneck/">How to check</a>
+    <a href="../are-bottleneck-calculators-accurate/">Accuracy</a>
+    <a href="../about/">About</a>
+    <a href="../editorial-policy/">Editorial policy</a>
+    <a href="../contact/">Contact</a>
+    <a href="../privacy/">Privacy</a>
+  </nav>
+  <p>Parts specification data derived from <a href="https://github.com/GetTechAPI/TechAPI">TechAPI</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with GPU Ark cross-checks attributed on the <a href="../#data">data sources</a> section. No performance verdict is published until licensed or measured data is in place.</p>
+</footer>
+</body>
+</html>
