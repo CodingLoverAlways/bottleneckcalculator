@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottleneck Calculator: CPU and GPU Pairing Checker</title>
+<meta name="description" content="Search 3,120 CPUs and GPUs, compare real specifications and check rough power-supply headroom. Performance verdicts unlock when licensed or measured FPS data is added.">
+<meta name="theme-color" content="#0b6e4f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bottleneck Calculator: CPU and GPU Pairing Checker">
+<meta property="og:description" content="Search 3,120 CPUs and GPUs, compare real specifications and check rough power-supply headroom. No invented bottleneck percentages.">
+<meta name="twitter:card" content="summary">
+<!-- Canonical and og:url are added at launch when the real domain exists.
+     A placeholder domain would be a false signal, so none is shipped. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e4f'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EBC%3C/text%3E%3C/svg%3E">
+<script>
+/* Theme before first paint, so there is no light/dark flash. */
+(function () {
+  try {
+    var saved = window.localStorage.getItem("bc-theme");
+    var theme = saved === "dark" || saved === "light" ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why is there no bottleneck percentage yet?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Because a percentage needs a performance dataset behind it. This prototype has a clean parts catalogue and real specifications, but no licensed or measured FPS data yet. Showing a number now would mean inventing it."}},
+    {"@type": "Question", "name": "What is a bottleneck?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Every PC has one component that runs out of headroom first. In a gaming PC that is usually the processor or the graphics card. Whichever runs out first sets the frame rate while the other waits."}},
+    {"@type": "Question", "name": "Is a GPU bottleneck bad?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A graphics card running near full load while the processor has headroom is the normal state of a gaming PC, and it means settings and resolution are yours to trade."}},
+    {"@type": "Question", "name": "How accurate is the power-supply estimate?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It is a rough sizing aid built from CPU and GPU TDP plus an allowance for the rest of the system. Real draw depends on the exact board, power limits, transients and workload. Treat it as a starting point, not a safety verdict."}},
+    {"@type": "Question", "name": "Can I share a pairing?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your selections are written into the page address, so copying the link shares the exact CPU, GPU, resolution, memory, power supply and refresh rate."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Bottleneck Calculator home">
+    <span class="brand-mark" aria-hidden="true">BC</span>
+    <span>Bottleneck Calculator</span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#calculator">Calculator</a>
+    <a href="#how">How it will work</a>
+    <a href="#data">Data sources</a>
+    <a href="#faq">FAQ</a>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="calculator" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="eyebrow" id="eyebrow">3,120 parts on record &middot; updated from TechAPI data-2026.12.16.2</p>
+      <h1 id="page-title">Bottleneck Calculator: which part limits your FPS?</h1>
+      <p class="lede">Pick a processor and graphics card. Today this prototype shows verified specifications and rough power headroom. It does not invent a bottleneck percentage.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Calculator tools">
+      <button type="button" role="tab" id="tab-calculator" aria-controls="panel-calculator" aria-selected="true">Calculator</button>
+      <button type="button" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare builds</button>
+      <button type="button" role="tab" id="tab-best" aria-controls="panel-best" aria-selected="false" tabindex="-1">Best match</button>
+    </div>
+
+    <div id="panel-calculator" role="tabpanel" aria-labelledby="tab-calculator">
+    <div class="calc-grid">
+      <form class="panel form-panel" id="calc-form" autocomplete="off">
+        <div class="field">
+          <div class="field-head">
+            <label for="cpu-input">Processor (CPU)</label>
+            <div class="chips" role="group" aria-label="CPU brand filter">
+              <button type="button" class="chip is-active" data-brand-for="cpu" data-brand="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-brand-for="cpu" data-brand="AMD" aria-pressed="false">AMD</button>
+              <button type="button" class="chip" data-brand-for="cpu" data-brand="Intel" aria-pressed="false">Intel</button>
+            </div>
+          </div>
+          <div class="combobox">
+            <input id="cpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="cpu-list" aria-autocomplete="list" aria-describedby="cpu-hint" placeholder="Search 2,239 CPUs, try 5600 or 12700K" disabled>
+            <button type="button" class="clear-btn" id="cpu-clear" aria-label="Clear processor">Clear</button>
+            <ul class="options" id="cpu-list" role="listbox" aria-label="Processor results" hidden></ul>
+          </div>
+          <p class="hint" id="cpu-hint">Desktop, laptop and HEDT parts are labelled. Server parts are excluded.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="gpu-input">Graphics card (GPU)</label>
+            <div class="chips" role="group" aria-label="GPU brand filter">
+              <button type="button" class="chip is-active" data-brand-for="gpu" data-brand="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-brand-for="gpu" data-brand="NVIDIA" aria-pressed="false">NVIDIA</button>
+              <button type="button" class="chip" data-brand-for="gpu" data-brand="AMD" aria-pressed="false">AMD</button>
+              <button type="button" class="chip" data-brand-for="gpu" data-brand="Intel" aria-pressed="false">Intel</button>
+            </div>
+          </div>
+          <div class="combobox">
+            <input id="gpu-input" type="text" role="combobox" aria-expanded="false" aria-controls="gpu-list" aria-autocomplete="list" aria-describedby="gpu-hint" placeholder="Search 881 GPUs, try 4070 or 3060 Ti" disabled>
+            <button type="button" class="clear-btn" id="gpu-clear" aria-label="Clear graphics card">Clear</button>
+            <ul class="options" id="gpu-list" role="listbox" aria-label="Graphics card results" hidden></ul>
+          </div>
+          <p class="hint" id="gpu-hint">Desktop, laptop and integrated graphics are labelled. Workstation cards are excluded. Moore Threads and ATI parts appear under All.</p>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="resolution">Gaming resolution</label>
+            <select id="resolution">
+              <option value="720p">720p</option>
+              <option value="1080p" selected>1080p</option>
+              <option value="1440p">1440p</option>
+              <option value="4k">4K</option>
+              <option value="8k">8K</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ram">Memory (RAM)</label>
+            <select id="ram">
+              <option value="8">8 GB</option>
+              <option value="16" selected>16 GB</option>
+              <option value="32">32 GB</option>
+              <option value="64">64 GB</option>
+              <option value="128">128 GB</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="psu">Power supply</label>
+            <select id="psu">
+              <option value="450">450 W</option>
+              <option value="550">550 W</option>
+              <option value="650" selected>650 W</option>
+              <option value="750">750 W</option>
+              <option value="850">850 W</option>
+              <option value="1000">1000 W</option>
+              <option value="1200">1200 W</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="refresh">Monitor refresh rate</label>
+            <select id="refresh">
+              <option value="60">60 Hz</option>
+              <option value="75">75 Hz</option>
+              <option value="120">120 Hz</option>
+              <option value="144" selected>144 Hz</option>
+              <option value="165">165 Hz</option>
+              <option value="240">240 Hz</option>
+              <option value="360">360 Hz</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="advanced" id="advanced">
+          <summary>Advanced options</summary>
+          <p class="hint">Storage and fans adjust the rough power allowance. The rest are recorded in the share link and shown as notes; they change no number until measured evidence exists for them.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="storage">Storage</label>
+              <select id="storage">
+                <option value="nvme" selected>NVMe SSD</option>
+                <option value="sata-ssd">SATA SSD</option>
+                <option value="hdd">Hard drive</option>
+                <option value="multi">Multiple drives</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fans">Case fans</label>
+              <select id="fans">
+                <option value="0">0</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="6">6 or more</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ram-channels">Memory channels</label>
+              <select id="ram-channels">
+                <option value="1">Single channel</option>
+                <option value="2" selected>Dual channel</option>
+                <option value="4">Quad channel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="target-fps">Target frame rate</label>
+              <select id="target-fps">
+                <option value="60">60 FPS</option>
+                <option value="120">120 FPS</option>
+                <option value="144" selected>144 FPS</option>
+                <option value="240">240 FPS</option>
+              </select>
+            </div>
+          </div>
+          <div class="check-grid">
+            <label><input type="checkbox" id="opt-xmp"> XMP / EXPO enabled</label>
+            <label><input type="checkbox" id="opt-rebar"> Resizable BAR</label>
+            <label><input type="checkbox" id="opt-rt"> Ray tracing</label>
+            <label><input type="checkbox" id="opt-fg"> Frame generation</label>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="button" class="primary" id="copy-link">Copy shareable link</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="history" id="history-wrap" hidden>
+          <div class="history-head">
+            <h2>Recent checks</h2>
+            <button type="button" class="text-btn" id="history-clear">Clear history</button>
+          </div>
+          <ul id="history-list"></ul>
+          <p class="hint">History is stored only in this browser.</p>
+        </div>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="result-head">
+          <h2 id="result-title">Your pairing</h2>
+          <span class="badge badge-pending">Model pending</span>
+        </div>
+        <p class="pairing" id="pairing-line">Loading parts catalogue...</p>
+        <p class="visually-hidden" id="result-status" role="status" aria-live="polite"></p>
+        <p id="load-error" class="load-error" hidden></p>
+        <button type="button" class="text-btn" id="retry-load" hidden>Retry loading catalogue</button>
+
+        <div class="pending-box">
+          <h3>Performance model pending licensed or measured data</h3>
+          <p>No bottleneck percentage or FPS estimate is shown yet, because this catalogue contains specifications, not a licensed gaming-performance dataset. Inventing those numbers would be exactly what this site is built to avoid.</p>
+          <p><strong>What unlocks verdicts:</strong> UL Benchmarks licensed game-FPS data, or our own measured validation set with published error rates. The model plugs into one <code>computeModel()</code> function when that data lands.</p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card" id="cpu-spec"></article>
+          <article class="spec-card" id="gpu-spec"></article>
+        </div>
+
+        <article class="psu-card" id="psu-card"></article>
+        <div class="notes-card" id="notes-card"></div>
+
+        <p class="provenance" id="provenance"></p>
+      </section>
+    </div>
+    </div>
+
+    <div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="panel">
+        <h2>Compare two builds</h2>
+        <p class="hint">Build A is the pairing in the Calculator tab. Choose Build B here. Comparison is specifications and rough power only until performance data lands; no FPS winner is declared.</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="cpu2-input">Build B processor</label>
+            <div class="combobox">
+              <input id="cpu2-input" type="text" role="combobox" aria-expanded="false" aria-controls="cpu2-list" aria-autocomplete="list" placeholder="Search CPUs" disabled>
+              <button type="button" class="clear-btn" id="cpu2-clear" aria-label="Clear Build B processor">Clear</button>
+              <ul class="options" id="cpu2-list" role="listbox" aria-label="Build B processor results" hidden></ul>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gpu2-input">Build B graphics card</label>
+            <div class="combobox">
+              <input id="gpu2-input" type="text" role="combobox" aria-expanded="false" aria-controls="gpu2-list" aria-autocomplete="list" placeholder="Search GPUs" disabled>
+              <button type="button" class="clear-btn" id="gpu2-clear" aria-label="Clear Build B graphics card">Clear</button>
+              <ul class="options" id="gpu2-list" role="listbox" aria-label="Build B graphics card results" hidden></ul>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" id="compare-wrap"></div>
+      </div>
+    </div>
+
+    <div id="panel-best" role="tabpanel" aria-labelledby="tab-best" hidden>
+      <div class="panel">
+        <h2>Best match</h2>
+        <div class="pending-box">
+          <h3>Best-match ranking pending performance data</h3>
+          <p>Ranking graphics cards by wasted performance needs the same licensed or measured FPS data as the main verdict. Ranking by TDP, VRAM or core count would dress a guess up as advice, so it is not done here.</p>
+          <p>When the model lands, this tab will rank matches for your selected processor by headroom at your resolution, with evidence tier and uncertainty on every row. Until then, use Compare builds for honest specification and power differences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it will work</h2>
+    <div class="cards">
+      <article>
+        <h3>1. Two ceilings, one answer</h3>
+        <p>The finished model estimates a CPU-limited frame rate and a GPU-limited frame rate separately, then takes the lower one. Resolution mainly moves the GPU ceiling, which is why the same pairing can be CPU-limited at 1080p and GPU-limited at 4K.</p>
+      </article>
+      <article>
+        <h3>2. Evidence labels on every result</h3>
+        <p>Each part and pairing will be labelled measured, interpolated or modelled, with the data date and confidence shown. A single percentage with no provenance is not an answer.</p>
+      </article>
+      <article>
+        <h3>3. Check it on your own PC</h3>
+        <p>Frame-time tools such as Intel PresentMon and CapFrameX show whether the graphics card is waiting on the processor. That measured check will sit beside the estimate, not underneath it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="data" aria-labelledby="data-title">
+    <h2 id="data-title">Data sources</h2>
+    <p>Part names and specifications come from <a href="https://github.com/GetTechAPI/TechAPI">TechAPI</a>, version data-2026.12.16.2, licensed CC BY-SA 4.0. We filtered the raw 6,437 CPUs and 2,864 GPUs down to a clean gaming catalogue of 3,120 parts: server, workstation, datacenter, embedded, mining and pre-2012 legacy parts are held out of the default picker, and laptop or integrated parts are labelled.</p>
+    <p>Modern desktop GPU specifications were cross-checked against <a href="https://gpuark.com/">GPU Ark</a> on 18 December 2026 (374 checked, 304 matched); two FP32 values were corrected and missing memory bandwidth filled from exact-name GPU Ark matches, each flagged in the data. Remaining conflicts are flagged, not overwritten.</p>
+    <p>TechAPI score fields were stripped during import because their provenance includes benchmark sources that do not license this kind of public comparison site. Specifications are facts we can show. Performance verdicts wait for licensed or measured data.</p>
+    <ul class="check-list">
+      <li>CPU fields shown: brand, segment, release year, cores, threads and TDP where recorded.</li>
+      <li>GPU fields shown: brand, segment, release year, VRAM and TDP where recorded.</li>
+      <li>Missing fields are shown as not recorded, never filled with a guess.</li>
+      <li>Power figures are rough TDP-based estimates, not measurements.</li>
+      <li>The same catalogue is published as a static API under <code>api/v1/</code> with attribution in every file.</li>
+    </ul>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <details>
+      <summary>Why is there no bottleneck percentage yet?</summary>
+      <p>Because a percentage needs a performance dataset behind it. This prototype has a clean parts catalogue and real specifications, but no licensed or measured FPS data yet. Showing a number now would mean inventing it.</p>
+    </details>
+    <details>
+      <summary>What is a bottleneck?</summary>
+      <p>Every PC has one component that runs out of headroom first. In a gaming PC that is usually the processor or the graphics card. Whichever runs out first sets the frame rate while the other waits.</p>
+    </details>
+    <details>
+      <summary>Is a GPU bottleneck bad?</summary>
+      <p>Usually not. A graphics card running near full load while the processor has headroom is the normal state of a gaming PC, and it means settings and resolution are yours to trade.</p>
+    </details>
+    <details>
+      <summary>How accurate is the power-supply estimate?</summary>
+      <p>It is a rough sizing aid built from CPU and GPU TDP plus an allowance for the rest of the system. Real draw depends on the exact board, power limits, transients and workload. Treat it as a starting point, not a safety verdict.</p>
+    </details>
+    <details>
+      <summary>Can I share a pairing?</summary>
+      <p>Yes. Your selections are written into the page address, so copying the link shares the exact CPU, GPU, resolution, memory, power supply and refresh rate.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Parts specification data derived from <a href="https://github.com/GetTechAPI/TechAPI">TechAPI</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Filtered, classified and stripped of benchmark score fields. Bandwidth fills and two FP32 corrections from <a href="https://gpuark.com/">GPU Ark</a> with attribution. Derived data shared under CC BY-SA 4.0.</p>
+  <p>Prototype build. No performance verdict is published until licensed or measured data is in place.</p>
+</footer>
+
+<noscript><p style="padding:16px">This calculator needs JavaScript to search the parts catalogue. The catalogue itself is available as JSON under api/v1/.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
